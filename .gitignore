@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/dist/
+**/target/
+**/*.tsbuildinfo
+.DS_Store
+
+# Local Netlify folder
+.netlify
+/.agents/
+/.codex/
