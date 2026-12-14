@@ -27,7 +27,17 @@ To stop the application, run `docker compose down`. Persistent database data is 
 
 Requirements: Java 21, Maven 3.9+, Node.js 22+, and a MySQL 8 database.
 
-The default Spring profile uses local development settings and seeds sample accounts and the 520-product catalog. Create a local `visioncart` database for the `visioncart` MySQL user (default local password: `visioncart`; override `DB_USERNAME` and `DB_PASSWORD` as needed) and run the API from `backend/` with `mvn spring-boot:run`. Start the frontend from `frontend/` with `npm ci` followed by `npm run dev`. Vite proxies API and image requests to `http://localhost:8080`.
+The default Spring profile uses local development settings and seeds sample accounts and the 520-product catalog. The local defaults are database `visioncart`, user `visioncart`, and password `visioncart`. Connect to your local MySQL as an administrator and run this once to create or reset that development account:
+
+```sql
+CREATE DATABASE IF NOT EXISTS visioncart;
+CREATE USER IF NOT EXISTS 'visioncart'@'localhost' IDENTIFIED BY 'visioncart';
+ALTER USER 'visioncart'@'localhost' IDENTIFIED BY 'visioncart';
+GRANT ALL PRIVILEGES ON visioncart.* TO 'visioncart'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+For example, open the MySQL client with `mysql -u root -p`, enter the administrator password, then run the SQL above. If you already use another database account, set `DB_USERNAME` and `DB_PASSWORD` to its credentials instead. Flyway applies the schema when the API starts. Run the API from `backend/` with `mvn spring-boot:run`. Start the frontend from `frontend/` with `npm ci` followed by `npm run dev`. Vite proxies API and image requests to `http://localhost:8080`.
 
 Development-only accounts:
 
